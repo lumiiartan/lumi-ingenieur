@@ -86,8 +86,8 @@ export const services: Service[] = [
     seoTitle: "Grob- und Feinabsteckung in Langen, Frankfurt und Hessen",
     seoDescription:
       "Grobabsteckung und Feinabsteckung für Wohnhäuser und Bauprojekte in Langen, Frankfurt, Darmstadt und im Rhein-Main-Gebiet.",
-    image: "/photos/p4.jpg",
-    imageAlt: "Bau eines Wohnhauses, für das die Absteckung die Lage festlegt",
+    image: "/photos/p1.jpg",
+    imageAlt: "Totalstation auf einer Baugrube vor der Absteckung",
     intro:
       "Bei der Absteckung werden die im Plan festgelegten Lagen und Höhen auf das Grundstück übertragen. Die Grobabsteckung zeigt die ungefähre Lage für den Beginn der Erdarbeiten. Die Feinabsteckung überträgt Achsen, Maße und Höhen für die Ausführung.",
     points: [
@@ -121,7 +121,7 @@ export const services: Service[] = [
     seoDescription:
       "Bestandsaufnahme, Lage- und Höhenplan für Bauanträge in Langen, Frankfurt, Darmstadt und Hessen. Grundlage für Architekt und Planung.",
     image: "/photos/bestand.jpg",
-    imageAlt: "Bestandsaufnahme eines Grundstücks als Grundlage für den Lageplan",
+    imageAlt: "Prüfung von Grundrissen und Ansichten auf der Baustelle",
     intro:
       "Für Planung und Bauantrag braucht es eine verlässliche Aufnahme des Grundstücks: Grenzen aus den Katasterunterlagen, vorhandene Gebäude, Höhen und die Lage zur Straße. LUMI misst den Bestand und bereitet Lage- und Höhenpläne so auf, dass Architekt und Bauherr damit weiterarbeiten können.",
     points: [
@@ -154,8 +154,8 @@ export const services: Service[] = [
     seoTitle: "Bestandsvermessung in Langen, Frankfurt und Hessen",
     seoDescription:
       "Bestandsvermessung von Grundstücken, Gebäuden, Straßen und Anlagen in Langen, Frankfurt, Darmstadt und im Rhein-Main-Gebiet.",
-    image: "/photos/bestand.jpg",
-    imageAlt: "Bestandsaufnahme eines Grundstücks",
+    image: "/photos/aerial.jpg",
+    imageAlt: "Vermessung einer Baustelle mit Totalstation und Feldrechner",
     intro:
       "Eine Bestandsvermessung erfasst den tatsächlichen Zustand eines Grundstücks, Gebäudes oder einer Anlage. Architekten, Ingenieure und Bauherren nutzen das Ergebnis für Planung, Umbau, Sanierung und Dokumentation.",
     points: [
@@ -215,8 +215,8 @@ export const services: Service[] = [
     seoTitle: "Grenzanzeige in Langen, Frankfurt und Hessen",
     seoDescription:
       "Grenzanzeige für Grundstückseigentümer in Langen, Frankfurt und im Rhein-Main-Gebiet. Vorhandene Grenzpunkte vor Ort zeigen, bevor Zaun oder Mauer gebaut wird.",
-    image: "/photos/grenze.jpg",
-    imageAlt: "Grundstücksgrenze vor einer geplanten Einfriedung",
+    image: "/photos/p3.jpg",
+    imageAlt: "Grundstück zwischen zwei Wohnhäusern, aufgenommen mit einer Totalstation",
     intro:
       "Vor einem Zaun, einer Mauer oder einer Absprache mit dem Nachbarn muss der Grenzverlauf nachvollziehbar sein. Bei einer Grenzanzeige werden vorhandene Grenzzeichen aufgesucht und vor Ort erläutert. Fehlende Zeichen werden markiert, nicht durch neue Grenzsteine ersetzt.",
     points: [
@@ -247,8 +247,8 @@ export const services: Service[] = [
     seoTitle: "Wohnflächenberechnung nach WoFlV in Langen, Frankfurt und Hessen",
     seoDescription:
       "Wohnflächenberechnung nach Wohnflächenverordnung und DIN 277 in Langen, Frankfurt und Hessen. Aufmaß vor Ort für Verkauf, Vermietung und Finanzierung.",
-    image: "/photos/wohnen.jpg",
-    imageAlt: "Aufmaß eines Wohnraums für die Flächenberechnung",
+    image: "/photos/p7.jpg",
+    imageAlt: "Grundriss und Messwerkzeug für die Wohnflächenberechnung",
     intro:
       "Die Wohnfläche entscheidet bei Kauf, Verkauf, Miete und im Erbfall. LUMI misst die Räume vor Ort und berechnet die Fläche nach der Wohnflächenverordnung oder nach DIN 277. Welche Regel gilt, hängt vom Zweck ab.",
     points: [

@@ -11,23 +11,28 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="shell grid gap-12 py-16 md:grid-cols-12">
+    <div className="shell grid gap-12 py-16 md:grid-cols-12 md:py-20">
       <div className="md:col-span-5">
-        <h1 className="text-[40px] leading-[1.08] md:text-[56px]">Kontakt</h1>
-        <p className="mt-6 text-[18px]">
+        <p className="text-[14px] text-slate">Kontakt</p>
+        <h1 className="mt-3 text-[42px] leading-[1.02] md:text-[60px]">Anfrage senden</h1>
+        <p className="mt-6 text-[18px] leading-7">
           Schreiben Sie uns das Vorhaben und die Adresse. Wir melden uns innerhalb von 24 Stunden.
         </p>
-        <dl className="mt-8 space-y-4 text-[17px]">
+        <dl className="mt-10 space-y-5 text-[17px]">
           <div>
             <dt className="text-[14px] text-slate">Telefon</dt>
             <dd>
-              <a href={site.phoneHref}>{site.phone}</a>
+              <a href={site.phoneHref} className="underline-offset-4 hover:underline">
+                {site.phone}
+              </a>
             </dd>
           </div>
           <div>
             <dt className="text-[14px] text-slate">E-Mail</dt>
             <dd>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={`mailto:${site.email}`} className="underline-offset-4 hover:underline">
+                {site.email}
+              </a>
             </dd>
           </div>
           <div>
@@ -52,8 +57,8 @@ export default function ContactPage() {
           </div>
         </dl>
       </div>
-      <div className="md:col-span-6 md:col-start-7">
-        <h2 className="text-[28px]">Nachricht senden</h2>
+      <div className="border-t border-stone pt-8 md:col-span-6 md:col-start-7 md:border-t-0 md:pt-0">
+        <h2 className="text-[28px]">Nachricht</h2>
         <div className="mt-6">
           <ContactForm />
         </div>

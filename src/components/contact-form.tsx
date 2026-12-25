@@ -75,7 +75,7 @@ export function ContactForm() {
         <Label htmlFor="message">Nachricht</Label>
         <Textarea id="message" name="message" required maxLength={4000} rows={6} className="rounded-none" />
       </div>
-      <Button type="submit" disabled={status === "sending"} className="h-11 rounded-none px-5 text-[15px]">
+      <Button type="submit" disabled={status === "sending"} className="h-12 rounded-none px-5 text-[15px] transition-colors hover:bg-mid">
         {status === "sending" ? "Wird gesendet" : "Nachricht senden"}
       </Button>
       {message ? (

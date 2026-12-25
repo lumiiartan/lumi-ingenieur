@@ -11,8 +11,9 @@ export const metadata: Metadata = {
 
 export default function AreaPage() {
   return (
-    <div className="shell py-16">
-      <h1 className="max-w-3xl text-[40px] leading-[1.08] md:text-[56px]">Einsatzgebiet</h1>
+    <div className="shell py-16 md:py-20">
+      <p className="text-[14px] text-slate">Einsatzgebiet</p>
+      <h1 className="mt-3 max-w-3xl text-[42px] leading-[1.02] md:text-[64px]">Einsatzgebiet</h1>
       <p className="mt-6 max-w-2xl text-[18px]">
         Das Büro sitzt in Langen. Der Schwerpunkt liegt im Rhein-Main-Gebiet. Darüber hinaus fährt LUMI Vorhaben im Umkreis von etwa 200 Kilometern um Frankfurt an, wenn Termin und Aufwand passen.
       </p>

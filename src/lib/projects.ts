@@ -69,6 +69,6 @@ export const projects = [
     title: "Grenzanzeige für drei Grundstücke in Langen",
     place: "Langen",
     text: "Für einen privaten Auftraggeber in Langen wurde der Grenzverlauf von drei Grundstücken vor Ort gezeigt, bevor Zaun oder L-Steine gesetzt werden.",
-    image: "/photos/p9.jpg",
+    image: "/photos/p3.jpg",
   },
 ] as const;

@@ -32,11 +32,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" className={`${inter.variable} h-full antialiased`}>
+    <html lang="de" data-scroll-behavior="smooth" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
+        <a href="#inhalt" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-3 focus:py-2">
+          Zum Inhalt
+        </a>
         <JsonLd />
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main id="inhalt" className="flex-1">
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

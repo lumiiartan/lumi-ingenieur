@@ -1,6 +1,6 @@
 # lumi — Ingenieur- und Vermessungsbüro
 
-Neue Website für das Ingenieur- und Vermessungsbüro LUMI in Langen (Hessen). Die Seiten sind auf lokale Suche in Langen, Frankfurt und im Umkreis von etwa 200 km ausgelegt.
+Website für das Ingenieur- und Vermessungsbüro LUMI in Langen (Hessen). Die Startseite stellt die acht Leistungen in den Mittelpunkt. Die Seiten sind auf lokale Suche in Langen, Frankfurt und im Umkreis von etwa 200 km ausgelegt.
 
 ## Lokal starten
 

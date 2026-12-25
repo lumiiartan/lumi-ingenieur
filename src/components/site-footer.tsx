@@ -48,10 +48,19 @@ export function SiteFooter() {
             <br />
             {site.zip} {site.city}
           </p>
+          <p className="mt-4 text-sky">
+            {site.hours[0].days}: {site.hours[0].time}
+          </p>
           <p className="mt-4 flex gap-4 text-sky">
-            <a href={site.social.instagram}>Instagram</a>
-            <a href={site.social.linkedin}>LinkedIn</a>
-            <a href={site.social.facebook}>Facebook</a>
+            <a href={site.social.instagram} className="hover:text-white">
+              Instagram
+            </a>
+            <a href={site.social.linkedin} className="hover:text-white">
+              LinkedIn
+            </a>
+            <a href={site.social.facebook} className="hover:text-white">
+              Facebook
+            </a>
           </p>
         </div>
       </div>
