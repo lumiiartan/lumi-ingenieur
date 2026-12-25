@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { asset } from "@/lib/asset";
 import { nav, site } from "@/lib/site";
 
 export function SiteFooter() {
@@ -8,7 +9,7 @@ export function SiteFooter() {
       <div className="shell grid gap-10 py-16 md:grid-cols-3">
         <div>
           <Image
-            src="/brand/logo-primary-white.png"
+            src={asset("/brand/logo-primary-white.png")}
             alt={site.name}
             width={220}
             height={80}

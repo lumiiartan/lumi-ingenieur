@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { asset } from "@/lib/asset";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function AboutPage() {
         </p>
       </div>
       <div className="relative aspect-[16/8] bg-mist">
-        <Image src="/photos/p8.jpg" alt="Totalstation in einer Industriehalle" fill className="object-cover" sizes="100vw" priority />
+        <Image src={asset("/photos/p8.jpg")} alt="Totalstation in einer Industriehalle" fill className="object-cover" sizes="100vw" priority />
       </div>
 
       <div className="shell py-16 md:py-20">

@@ -6,6 +6,7 @@ import { ServiceRows } from "@/components/service-rows";
 import { projects } from "@/lib/projects";
 import { reviews } from "@/lib/reviews";
 import { services } from "@/lib/services";
+import { asset } from "@/lib/asset";
 import { site } from "@/lib/site";
 
 const groups = [
@@ -77,7 +78,7 @@ export default function HomePage() {
         </div>
         <div className="hero-image relative min-h-[320px] bg-mist lg:min-h-[640px]">
           <Image
-            src="/photos/bestand2.jpg"
+            src={asset("/photos/bestand2.jpg")}
             alt="Totalstation bei einer Vermessung im Straßenraum"
             fill
             priority
@@ -121,7 +122,7 @@ export default function HomePage() {
         <div className="shell grid items-center gap-10 py-16 md:grid-cols-12 md:py-24">
           <Reveal className="relative aspect-[4/5] overflow-hidden bg-white md:col-span-5">
             <Image
-              src="/photos/p8.jpg"
+              src={asset("/photos/p8.jpg")}
               alt="Totalstation in einer Industriehalle"
               fill
               className="object-cover"
@@ -164,7 +165,7 @@ export default function HomePage() {
                 <Link href={`/projekte#${project.slug}`} className="group block">
                   <div className={`relative overflow-hidden bg-mist ${index === 0 ? "aspect-[16/8]" : "aspect-[4/3]"}`}>
                     <Image
-                      src={project.image}
+                      src={asset(project.image)}
                       alt={project.title}
                       fill
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"

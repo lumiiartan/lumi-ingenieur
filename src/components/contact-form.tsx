@@ -21,7 +21,7 @@ export function ContactForm() {
     const phone = String(data.get("phone") || "");
     const text = String(data.get("message") || "");
     try {
-      const response = await fetch("/api/kontakt", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/kontakt`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

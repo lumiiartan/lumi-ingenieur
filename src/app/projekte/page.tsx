@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { asset } from "@/lib/asset";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function ProjectsPage() {
           <li key={project.slug} id={project.slug} className={index === 0 ? "md:col-span-2" : ""}>
             <div className={`relative bg-mist ${index === 0 ? "aspect-[16/8]" : "aspect-[4/3]"}`}>
               <Image
-                src={project.image}
+                src={asset(project.image)}
                 alt={project.title}
                 fill
                 className="object-cover"

@@ -27,6 +27,7 @@ jobs:
       - name: Build static demo
         env:
           GITHUB_PAGES: "true"
+          NEXT_PUBLIC_BASE_PATH: "/lumi-ingenieur"
         run: |
           rm -rf src/app/api
           sed -i 's/import { site } from "@\/lib\/site";/import { site } from "@\/lib\/site";\n\nexport const dynamic = "force-static";/' src/app/sitemap.ts src/app/robots.ts

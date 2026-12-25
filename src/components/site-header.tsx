@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { asset } from "@/lib/asset";
 import { nav, site } from "@/lib/site";
 
 export function SiteHeader() {
@@ -32,7 +33,7 @@ export function SiteHeader() {
       <div className="shell flex items-center justify-between gap-6 py-4">
         <Link href="/" className="shrink-0" aria-label={`${site.name}, Startseite`}>
           <Image
-            src="/brand/logo-secondary.png"
+            src={asset("/brand/logo-secondary.png")}
             alt="lumi"
             width={148}
             height={36}

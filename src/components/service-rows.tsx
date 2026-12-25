@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
+import { asset } from "@/lib/asset";
 import type { Service } from "@/lib/services";
 
 export function ServiceRows({
@@ -26,7 +27,7 @@ export function ServiceRows({
                   }`}
                 >
                   <Image
-                    src={service.image}
+                    src={asset(service.image)}
                     alt={service.imageAlt}
                     fill
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"

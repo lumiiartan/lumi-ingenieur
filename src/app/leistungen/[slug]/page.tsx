@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { asset } from "@/lib/asset";
 import { getService, services } from "@/lib/services";
 
 export function generateStaticParams() {
@@ -59,7 +60,7 @@ async function ServiceContent({ params }: { params: Promise<{ slug: string }> })
 
       <div className="shell">
         <div className="relative aspect-[16/9] bg-mist">
-          <Image src={service.image} alt={service.imageAlt} fill className="object-cover" sizes="(min-width: 768px) 1180px, 100vw" priority />
+          <Image src={asset(service.image)} alt={service.imageAlt} fill className="object-cover" sizes="(min-width: 768px) 1180px, 100vw" priority />
         </div>
       </div>
 
