@@ -16,15 +16,19 @@ export function ContactForm() {
     const data = new FormData(form);
     setStatus("sending");
     setMessage("");
+    const name = String(data.get("name") || "");
+    const email = String(data.get("email") || "");
+    const phone = String(data.get("phone") || "");
+    const text = String(data.get("message") || "");
     try {
       const response = await fetch("/api/kontakt", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          phone: data.get("phone"),
-          message: data.get("message"),
+          name,
+          email,
+          phone,
+          message: text,
           company: data.get("company"),
         }),
       });
@@ -42,8 +46,10 @@ export function ContactForm() {
       );
       form.reset();
     } catch {
-      setStatus("error");
-      setMessage("Die Nachricht konnte nicht gesendet werden. Bitte rufen Sie uns an.");
+      const body = encodeURIComponent(`Name: ${name}\nE-Mail: ${email}\nTelefon: ${phone}\n\n${text}`);
+      window.location.href = `mailto:info@lumi-ingenieur.de?subject=${encodeURIComponent("Anfrage über die Website")}&body=${body}`;
+      setStatus("sent");
+      setMessage("Diese Demo öffnet Ihr E-Mail-Programm. Sie können uns auch direkt anrufen oder an info@lumi-ingenieur.de schreiben.");
     }
   }
 
