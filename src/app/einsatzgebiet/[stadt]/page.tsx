@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ stadt: st
 
 export default function CityPage({ params }: { params: Promise<{ stadt: string }> }) {
   return (
-    <Suspense fallback={<div className="shell py-16 text-slate">Seite wird geladen.</div>}>
+    <Suspense fallback={<div className="shell py-28 text-slate">Seite wird geladen.</div>}>
       <CityContent params={params} />
     </Suspense>
   );
@@ -36,24 +36,24 @@ async function CityContent({ params }: { params: Promise<{ stadt: string }> }) {
   const localProjects = projects.filter((project) => city.projectSlugs.includes(project.slug));
 
   return (
-    <article className="shell py-16">
-      <p className="text-[14px] text-slate">
+    <article className="shell py-28 md:py-36">
+      <p className="kicker text-slate">
         <Link href="/einsatzgebiet">Einsatzgebiet</Link>
       </p>
-      <h1 className="mt-4 max-w-3xl text-[40px] leading-[1.08] md:text-[56px]">Vermessung in {city.name}</h1>
-      <p className="mt-6 max-w-2xl text-[18px]">{city.lead}</p>
+      <h1 className="display mt-4 max-w-4xl text-[44px] md:text-[72px]">Vermessung in {city.name}</h1>
+      <p className="mt-6 max-w-2xl text-[18px] leading-7">{city.lead}</p>
       {city.body.map((paragraph) => (
-        <p key={paragraph} className="mt-4 max-w-2xl text-[17px]">
+        <p key={paragraph} className="mt-4 max-w-2xl text-[17px] leading-7 text-slate">
           {paragraph}
         </p>
       ))}
 
       <section className="mt-14">
-        <h2 className="text-[28px]">Leistungen vor Ort</h2>
+        <h2 className="display text-[32px]">Leistungen vor Ort</h2>
         <ul className="mt-4 grid gap-2 md:grid-cols-2">
           {services.map((service) => (
             <li key={service.slug}>
-              <Link href={`/leistungen/${service.slug}`} className="text-deep underline-offset-4 hover:underline">
+              <Link href={`/leistungen/${service.slug}`} className="underline-offset-4 hover:underline">
                 {service.title}
               </Link>
             </li>
@@ -63,11 +63,11 @@ async function CityContent({ params }: { params: Promise<{ stadt: string }> }) {
 
       {localProjects.length > 0 ? (
         <section className="mt-14">
-          <h2 className="text-[28px]">Projekte in der Nähe</h2>
+          <h2 className="display text-[32px]">Projekte in der Nähe</h2>
           <ul className="mt-4 space-y-4">
             {localProjects.map((project) => (
-              <li key={project.slug} className="border-t border-stone pt-4">
-                <h3 className="text-[20px]">{project.title}</h3>
+              <li key={project.slug} className="border-t border-white/10 pt-4">
+                <h3 className="text-[22px]">{project.title}</h3>
                 <p className="mt-1 text-[16px] text-slate">{project.text}</p>
               </li>
             ))}
@@ -76,11 +76,11 @@ async function CityContent({ params }: { params: Promise<{ stadt: string }> }) {
       ) : null}
 
       <section className="mt-14">
-        <h2 className="text-[28px]">Umgebung</h2>
+        <h2 className="display text-[32px]">Umgebung</h2>
         <p className="mt-3 text-[17px]">{city.nearby.join(", ")}</p>
       </section>
 
-      <Link href="/kontakt" className="mt-12 inline-flex h-12 items-center bg-deep px-5 text-white hover:bg-mid">
+      <Link href="/kontakt" className="btn-signal mt-12">
         Termin in {city.name} anfragen
       </Link>
     </article>

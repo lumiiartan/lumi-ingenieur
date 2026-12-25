@@ -2,12 +2,11 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="shell py-24">
-      <h1 className="text-[40px]">Seite nicht gefunden</h1>
-      <p className="mt-4 max-w-xl text-[18px]">Diese Adresse gibt es nicht. Die Leistungen und der Kontakt sind über die Startseite erreichbar.</p>
-      <Link href="/" className="mt-8 inline-flex h-12 items-center bg-deep px-5 text-white">
-        Zur Startseite
-      </Link>
+    <div className="shell py-32">
+      <p className="kicker text-signal">404</p>
+      <h1 className="display mt-4 text-[48px] md:text-[72px]">Seite nicht gefunden</h1>
+      <p className="mt-4 max-w-xl text-[18px] text-slate">Diese Adresse gibt es nicht. Die Leistungen und der Kontakt sind über die Startseite erreichbar.</p>
+      <Link href="/" className="btn-signal mt-8">Zur Startseite</Link>
     </div>
   );
 }

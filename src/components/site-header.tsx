@@ -2,18 +2,28 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { asset } from "@/lib/asset";
 import { nav, site } from "@/lib/site";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const open = menuPath === pathname;
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") setMenuPath(null);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -24,67 +34,61 @@ export function SiteHeader() {
     };
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   return (
-    <header
-      className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
-        scrolled ? "border-stone bg-white shadow-[0_1px_0_rgba(1,40,95,0.04)]" : "border-transparent bg-white"
-      }`}
-    >
-      <div className="shell flex items-center justify-between gap-6 py-4">
-        <Link href="/" className="shrink-0" aria-label={`${site.name}, Startseite`}>
-          <Image
-            src={asset("/brand/logo-secondary.png")}
-            alt="lumi"
-            width={148}
-            height={36}
-            priority
-            className="h-8 w-auto md:h-9"
-          />
+    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled || open ? "bg-[#080b10]/94 backdrop-blur-md" : "bg-transparent"}`}>
+      <div className="frame flex items-center justify-between gap-6 py-4">
+        <Link href="/" aria-label={`${site.name}, Startseite`}>
+          <Image src={asset("/brand/logo-secondary-white.png")} alt="lumi" width={148} height={36} priority className="h-8 w-auto" />
         </Link>
-        <nav className="hidden items-center gap-7 text-[15px] text-deep lg:flex" aria-label="Hauptnavigation">
+        <nav className="hidden items-center gap-7 text-[14px] tracking-[0.04em] text-[#f4f0e6] lg:flex" aria-label="Hauptnavigation">
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className="transition-colors hover:text-mid">
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`transition-colors hover:text-signal ${pathname === item.href || pathname.startsWith(`${item.href}/`) ? "text-signal" : ""}`}
+            >
               {item.label}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <Link
-            href="/kontakt"
-            className="hidden h-10 items-center bg-deep px-4 text-[15px] text-white transition-colors hover:bg-mid sm:inline-flex"
-          >
-            Anfrage senden
+          <Link href="/kontakt" className="hidden h-10 items-center bg-signal px-4 text-[14px] text-[#080b10] sm:inline-flex">
+            Anfrage
           </Link>
           <button
             type="button"
-            className="inline-flex h-10 items-center border border-stone px-3 text-[15px] text-deep lg:hidden"
+            className="inline-flex h-10 items-center border border-white/25 px-3 text-[14px] lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => setMenuPath(open ? null : pathname)}
           >
             {open ? "Schließen" : "Menü"}
           </button>
         </div>
       </div>
-      {open ? (
-        <nav id="mobile-nav" className="border-t border-stone bg-white lg:hidden" aria-label="Seitennavigation">
-          <div className="shell flex flex-col py-3">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="border-b border-mist py-3 text-[17px] text-deep"
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Link href="/kontakt" className="py-3 text-[17px] text-deep" onClick={() => setOpen(false)}>
-              Anfrage senden
-            </Link>
-          </div>
-        </nav>
-      ) : null}
+      {mounted && open
+        ? createPortal(
+            <nav id="mobile-nav" className="fixed inset-x-0 top-[72px] bottom-0 z-30 overflow-y-auto bg-[#080b10] lg:hidden" aria-label="Seitennavigation">
+              <div className="frame flex flex-col py-4">
+                {nav.map((item, index) => (
+                  <Link key={item.href} href={item.href} className="display border-b border-white/10 py-4 text-[36px]" onClick={() => setMenuPath(null)}>
+                    <span className="mr-3 text-[16px] text-signal">{String(index + 1).padStart(2, "0")}</span>
+                    {item.label}
+                  </Link>
+                ))}
+                <a href={site.phoneHref} className="mt-8 text-[18px]">{site.phone}</a>
+              </div>
+            </nav>,
+            document.body,
+          )
+        : null}
     </header>
   );
 }

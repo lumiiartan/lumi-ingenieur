@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
+import { MotionRoot } from "@/components/motion-root";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
+});
+
+const display = Bricolage_Grotesque({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-display",
 });
 
 export const metadata: Metadata = {
@@ -25,24 +31,25 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     title: "Vermessungsbüro Langen | lumi",
-    description:
-      "Vermessung für Bau und Planung. Büro in Langen, Einsätze in Frankfurt und im Rhein-Main-Gebiet.",
+    description: "Vermessung für Bau und Planung. Büro in Langen, Einsätze in Frankfurt und im Rhein-Main-Gebiet.",
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" data-scroll-behavior="smooth" className={`${inter.variable} h-full antialiased`}>
+    <html lang="de" className={`${manrope.variable} ${display.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <a href="#inhalt" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-3 focus:py-2">
+        <a href="#inhalt" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-[#080b10] focus:px-3 focus:py-2">
           Zum Inhalt
         </a>
-        <JsonLd />
-        <SiteHeader />
-        <main id="inhalt" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        <MotionRoot>
+          <JsonLd />
+          <SiteHeader />
+          <main id="inhalt" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </MotionRoot>
       </body>
     </html>
   );
