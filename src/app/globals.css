@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --color-deep: #01285f;
+  --color-signal: #fa4616;
+  --color-mid: #1d4379;
+  --color-sky: #bcd0e6;
+  --color-mist: #eef1f4;
+  --color-stone: #c5ccd3;
+  --color-slate: #56616d;
+  --color-ink: #0b1626;
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0b1626;
+  --card: #ffffff;
+  --card-foreground: #0b1626;
+  --popover: #ffffff;
+  --popover-foreground: #0b1626;
+  --primary: #01285f;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f4;
+  --secondary-foreground: #01285f;
+  --muted: #eef1f4;
+  --muted-foreground: #56616d;
+  --accent: #eef1f4;
+  --accent-foreground: #01285f;
+  --destructive: #fa4616;
+  --border: #c5ccd3;
+  --input: #c5ccd3;
+  --ring: #fa4616;
+  --radius: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    color: #01285f;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid #fa4616;
+    outline-offset: 2px;
+  }
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: min(1120px, calc(100% - 40px));
+}
+
+@media (min-width: 768px) {
+  .shell {
+    width: min(1120px, calc(100% - 128px));
+  }
+}
