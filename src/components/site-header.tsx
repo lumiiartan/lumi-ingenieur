@@ -43,9 +43,9 @@ export function SiteHeader() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled || open ? "bg-[#01285f]/94 backdrop-blur-md" : "bg-transparent"}`}>
-      <div className="frame flex items-center justify-between gap-6 py-4">
+      <div className="frame flex items-center justify-between gap-6 py-3">
         <Link href="/" aria-label={`${site.name}, Startseite`}>
-          <Image src={asset("/brand/logo-secondary-white.png")} alt="lumi" width={148} height={36} priority className="h-8 w-auto" />
+          <Image src={asset("/brand/logo-primary-white.png")} alt="lumi, Ingenieur- und Vermessungsbüro" width={2553} height={923} priority className="h-14 w-auto md:h-16" />
         </Link>
         <nav className="hidden items-center gap-7 text-[14px] tracking-[0.04em] text-[#ffffff] lg:flex" aria-label="Hauptnavigation">
           {nav.map((item) => (
@@ -75,7 +75,7 @@ export function SiteHeader() {
       </div>
       {mounted && open
         ? createPortal(
-            <nav id="mobile-nav" className="fixed inset-x-0 top-[72px] bottom-0 z-30 overflow-y-auto bg-[#01285f] lg:hidden" aria-label="Seitennavigation">
+            <nav id="mobile-nav" className="fixed inset-x-0 top-20 bottom-0 z-30 overflow-y-auto bg-[#01285f] lg:hidden" aria-label="Seitennavigation">
               <div className="frame flex flex-col py-4">
                 {nav.map((item, index) => (
                   <Link key={item.href} href={item.href} className="display border-b border-white/10 py-4 text-[36px]" onClick={() => setMenuPath(null)}>
