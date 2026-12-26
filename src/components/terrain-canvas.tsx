@@ -48,7 +48,7 @@ export function TerrainCanvas() {
           if (step === 0) context.moveTo(x, y);
           else context.lineTo(x, y);
         }
-        context.strokeStyle = `rgba(188, 208, 230, ${0.07 + ring * 0.012})`;
+        context.strokeStyle = `rgba(188, 208, 230, ${0.1 + ring * 0.014})`;
         context.lineWidth = 1;
         context.stroke();
       }

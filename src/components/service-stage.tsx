@@ -19,7 +19,7 @@ function ServiceChapters() {
           <li key={service.slug} className="border-t border-white/10">
             <article className="frame grid gap-6 py-10 md:grid-cols-12 md:items-center">
               <div className="md:col-span-5">
-                <p className="display text-[48px] text-white/20">{String(index + 1).padStart(2, "0")}</p>
+                <p className="display text-[48px] text-white/55">{String(index + 1).padStart(2, "0")}</p>
                 <h3 className="display mt-2 max-w-full text-[28px] break-words md:text-[34px]">{service.title}</h3>
                 <p className="mt-4 text-[17px] leading-7 text-slate">{service.summary}</p>
                 <p className="mt-3 text-[14px] text-slate">{service.points.slice(0, 3).map((point) => point.title).join(" · ")}</p>
@@ -70,7 +70,7 @@ export function ServiceStage() {
   return (
     <>
       <section ref={ref} className="stage-desktop relative" style={{ height: `${services.length * 100}vh` }} aria-label="Leistungen">
-        <div className="sticky top-0 grid h-screen overflow-hidden bg-[#080b10] lg:grid-cols-2">
+        <div className="sticky top-0 grid h-screen overflow-hidden bg-[#01285f] lg:grid-cols-2">
           <div className="relative">
             {services.map((item, index) => (
               <Image
@@ -82,8 +82,8 @@ export function ServiceStage() {
                 sizes="50vw"
               />
             ))}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#080b10]/20 to-[#080b10]" />
-            <ServiceMark slug={service.slug} className="absolute bottom-10 left-10 h-28 w-28 text-[#f4f0e6]/80" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#01285f]/20 to-[#01285f]" />
+            <ServiceMark slug={service.slug} className="absolute bottom-10 left-10 h-28 w-28 text-[#ffffff]/80" />
           </div>
           <div className="flex flex-col justify-center px-12 py-24">
             <p className="kicker text-signal">Leistungen</p>

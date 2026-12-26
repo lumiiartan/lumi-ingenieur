@@ -41,7 +41,7 @@ async function ServiceContent({ params }: { params: Promise<{ slug: string }> })
     <article>
       <div className="relative min-h-[78vh] overflow-hidden">
         <Image src={asset(service.image)} alt={service.imageAlt} fill priority className="mask-in object-cover" sizes="100vw" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080b10] via-[#080b10]/45 to-[#080b10]/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#01285f] via-[#01285f]/45 to-[#01285f]/25" />
         <div className="frame relative flex min-h-[78vh] flex-col justify-end pb-12 pt-32">
           <p className="kicker text-slate">
             <Link href="/leistungen" className="underline-offset-4 hover:underline">Leistungen</Link>
@@ -50,7 +50,7 @@ async function ServiceContent({ params }: { params: Promise<{ slug: string }> })
           </p>
           <div className="mt-6 flex items-end justify-between gap-6">
             <h1 className="display max-w-4xl text-[44px] md:text-[80px]">{service.title}</h1>
-            <ServiceMark slug={service.slug} className="hidden h-24 w-24 text-[#f4f0e6] md:block" />
+            <ServiceMark slug={service.slug} className="hidden h-24 w-24 text-[#ffffff] md:block" />
           </div>
           <p className="mt-6 max-w-2xl text-[18px] leading-7 text-slate">{service.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">

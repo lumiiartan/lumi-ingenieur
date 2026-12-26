@@ -54,32 +54,32 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 text-[#080b10]">
+    <form onSubmit={onSubmit} className="grid gap-4 text-[#01285f]">
       <div className="hidden" aria-hidden="true">
         <Label htmlFor="company">Firma</Label>
         <Input id="company" name="company" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="name">Name</Label>
-        <Input id="name" name="name" required maxLength={120} className="h-11 rounded-none border-[#080b10]/25 bg-white text-[#080b10]" />
+        <Input id="name" name="name" required maxLength={120} className="h-11 rounded-none border-[#01285f]/25 bg-white text-[#01285f]" />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="email">E-Mail</Label>
-        <Input id="email" name="email" type="email" required maxLength={160} className="h-11 rounded-none border-[#080b10]/25 bg-white text-[#080b10]" />
+        <Input id="email" name="email" type="email" required maxLength={160} className="h-11 rounded-none border-[#01285f]/25 bg-white text-[#01285f]" />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="phone">Telefon</Label>
-        <Input id="phone" name="phone" type="tel" maxLength={40} className="h-11 rounded-none border-[#080b10]/25 bg-white text-[#080b10]" />
+        <Input id="phone" name="phone" type="tel" maxLength={40} className="h-11 rounded-none border-[#01285f]/25 bg-white text-[#01285f]" />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="message">Nachricht</Label>
-        <Textarea id="message" name="message" required maxLength={4000} rows={6} className="rounded-none border-[#080b10]/25 bg-white text-[#080b10]" />
+        <Textarea id="message" name="message" required maxLength={4000} rows={6} className="rounded-none border-[#01285f]/25 bg-white text-[#01285f]" />
       </div>
-      <Button type="submit" disabled={status === "sending"} className="h-12 rounded-none bg-[#080b10] px-5 text-[15px] text-[#f4f0e6] hover:bg-[#01285f]">
+      <Button type="submit" disabled={status === "sending"} className="h-12 rounded-none bg-signal px-5 text-[15px] text-[#01142f] hover:bg-[#ff6a3d]">
         {status === "sending" ? "Wird gesendet" : "Nachricht senden"}
       </Button>
       {message ? (
-        <p className={status === "error" ? "text-[15px] text-signal" : "text-[15px] text-[#01285f]"} role="status">
+        <p className={status === "error" ? "text-[15px] text-[#9e2c0a]" : "text-[15px] text-[#01285f]"} role="status">
           {message}
         </p>
       ) : null}

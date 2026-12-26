@@ -2,7 +2,8 @@ export function ServiceMark({ slug, className = "" }: { slug: string; className?
   const common = {
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: 1.2,
+    strokeWidth: 2.4,
+    vectorEffect: "non-scaling-stroke",
   } as const;
 
   return (

@@ -26,9 +26,9 @@ export default function ServicesPage() {
         {services.map((service, index) => (
           <li key={service.slug} className="border-t border-white/10">
             <Link href={`/leistungen/${service.slug}`} className="group frame grid items-center gap-8 py-12 md:grid-cols-12">
-              <span className="display text-[42px] text-white/25 md:col-span-2">{String(index + 1).padStart(2, "0")}</span>
+              <span className="display text-[42px] text-white/55 md:col-span-2">{String(index + 1).padStart(2, "0")}</span>
               <div className="md:col-span-5">
-                <ServiceMark slug={service.slug} className="mb-4 h-12 w-12 text-signal" />
+                <ServiceMark slug={service.slug} className="mb-4 h-12 w-12 text-[#fa4616]" />
                 <h2 className="display text-[32px] md:text-[44px]">{service.title}</h2>
                 <p className="mt-3 text-[16px] leading-6 text-slate">{service.summary}</p>
               </div>

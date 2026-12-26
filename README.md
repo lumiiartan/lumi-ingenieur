@@ -30,7 +30,7 @@ GitHub Pages für ein privates Repository braucht ein bezahltes GitHub-Konto. Au
 
 ## Gestaltung und Bewegung
 
-Die Oberfläche nutzt die Markenfarben Deep Blue und Signal Orange, die Schriften Bricolage Grotesque und Manrope sowie die vorhandenen Bürofotos. Scroll, Konturfeld und Zeiger folgen der Systemeinstellung für reduzierte Bewegung. Auf schmalen Bildschirmen und bei reduzierter Bewegung stehen die Leistungen als lesbare Folge untereinander.
+Die Oberfläche steht auf dem Markenblau `#01285f` mit weißer Schrift. Signalorange `#fa4616` markiert Aktionen und aktive Zustände. Kleine orange Beschriftungen nutzen ein helleres Orange, damit sie auf dem Markenblau lesbar bleiben. Helle Abschnitte nutzen ein kühles Papierweiß und das Markenblau. Die Schriften sind Bricolage Grotesque und Manrope, die Bilder stammen aus dem Bürobestand. Scroll, Konturfeld und Zeiger folgen der Systemeinstellung für reduzierte Bewegung. Auf schmalen Bildschirmen und bei reduzierter Bewegung stehen die Leistungen als lesbare Folge untereinander.
 
 ## Marke
 

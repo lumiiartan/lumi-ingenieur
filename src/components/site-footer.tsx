@@ -6,7 +6,7 @@ import { services } from "@/lib/services";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-[#080b10]">
+    <footer className="border-t border-white/10 bg-[#01285f]">
       <div className="frame grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           <Image src={asset("/brand/logo-primary-white.png")} alt={site.name} width={220} height={80} className="h-16 w-auto" />

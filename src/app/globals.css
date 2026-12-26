@@ -13,11 +13,11 @@
   --color-mid: #1d4379;
   --color-sky: #bcd0e6;
   --color-mist: #eef1f4;
-  --color-stone: rgba(244, 240, 230, 0.16);
-  --color-slate: #b7c0c8;
-  --color-ink: #f4f0e6;
-  --color-night: #080b10;
-  --color-paper: #f3efe4;
+  --color-stone: rgba(255, 255, 255, 0.16);
+  --color-slate: #c5d5e6;
+  --color-ink: #ffffff;
+  --color-night: #01285f;
+  --color-paper: #f4f7fb;
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -39,23 +39,23 @@
 }
 
 :root {
-  --background: #080b10;
-  --foreground: #f4f0e6;
-  --card: #10151d;
-  --card-foreground: #f4f0e6;
-  --popover: #10151d;
-  --popover-foreground: #f4f0e6;
+  --background: #01285f;
+  --foreground: #ffffff;
+  --card: #01356f;
+  --card-foreground: #ffffff;
+  --popover: #01356f;
+  --popover-foreground: #ffffff;
   --primary: #fa4616;
-  --primary-foreground: #080b10;
-  --secondary: #141b24;
-  --secondary-foreground: #f4f0e6;
-  --muted: #141b24;
-  --muted-foreground: #b7c0c8;
-  --accent: #141b24;
-  --accent-foreground: #f4f0e6;
+  --primary-foreground: #01142f;
+  --secondary: #01356f;
+  --secondary-foreground: #ffffff;
+  --muted: #01356f;
+  --muted-foreground: #c5d5e6;
+  --accent: #01356f;
+  --accent-foreground: #ffffff;
   --destructive: #fa4616;
-  --border: rgba(244, 240, 230, 0.16);
-  --input: rgba(244, 240, 230, 0.28);
+  --border: rgba(255, 255, 255, 0.16);
+  --input: rgba(255, 255, 255, 0.28);
   --ring: #fa4616;
   --radius: 0px;
 }
@@ -84,7 +84,7 @@
   }
   ::selection {
     background: #fa4616;
-    color: #080b10;
+    color: #01285f;
   }
 }
 
@@ -111,16 +111,23 @@
 }
 
 .paper {
-  background: #f3efe4;
-  color: #080b10;
+  background: #f4f7fb;
+  color: #01285f;
 }
 
-.paper h1, .paper h2, .paper h3 { color: #080b10; }
+.paper h1, .paper h2, .paper h3 { color: #01285f; }
 
 .kicker {
   font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+
+/* Brand orange stays on fills. Small type uses a lighter orange so it holds up on navy. */
+.text-signal,
+.hover\:text-signal:hover,
+.group:hover .group-hover\:text-signal {
+  color: #ff6a3d;
 }
 
 .btn-signal,
@@ -134,12 +141,12 @@
   transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms ease, color 220ms ease, border-color 220ms ease;
 }
 
-.btn-signal { background: #fa4616; color: #080b10; }
+.btn-signal { background: #fa4616; color: #01142f; }
 .btn-signal:hover { background: #ff6a3d; }
-.btn-ghost { border: 1px solid rgba(244, 240, 230, 0.28); color: #f4f0e6; }
-.btn-ghost:hover { border-color: #f4f0e6; }
-.btn-ink { background: #080b10; color: #f3efe4; }
-.btn-ink:hover { background: #01285f; }
+.btn-ghost { border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; }
+.btn-ghost:hover { border-color: #ffffff; }
+.btn-ink { background: #01285f; color: #f4f7fb; }
+.btn-ink:hover { background: #01356f; }
 
 .cursor-dot,
 .cursor-ring {
@@ -188,11 +195,15 @@
 .hero-line {
   display: block;
   overflow: hidden;
+  /* Keep the rise mask, but leave room for ascenders and the g in genau. */
+  padding-top: 0.06em;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.12em;
 }
 
 .hero-line > span {
   display: block;
-  transform: translateY(110%);
+  transform: translateY(125%);
   animation: rise 1000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -256,6 +267,243 @@ html.motion-ready .reveal.is-visible {
   .stage-mobile { display: none; }
 }
 
+.project-showcase-desktop { display: none; }
+.project-showcase-mobile { display: block; }
+
+@media (min-width: 1024px) {
+  .project-showcase-desktop { display: block; }
+  .project-showcase-mobile { display: none; }
+}
+
+.survey-frame {
+  position: relative;
+  background: #01356f;
+}
+
+.survey-frame::before,
+.survey-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.survey-frame::before {
+  top: 12px;
+  left: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.78);
+  border-left: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+.survey-frame::after {
+  right: 12px;
+  bottom: 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+.project-index {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.project-index-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px 11px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: left;
+  background: transparent;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.project-index-item:hover,
+.project-index-item:focus-visible,
+.project-index-item.is-active {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.project-index-item.is-active {
+  box-shadow: inset 2px 0 0 #fa4616;
+}
+
+.project-index-num {
+  font-family: var(--font-display), sans-serif;
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.project-index-item.is-active .project-index-num {
+  color: #fa4616;
+}
+
+.project-stage-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.project-stage-text {
+  min-height: 5.6em;
+}
+
+
+@media (min-width: 1024px) {
+  .project-stage {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.project-stage-count {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  padding: 6px 8px;
+  background: rgba(1, 40, 95, 0.72);
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.project-stage-open {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  padding: 8px 12px;
+  background: #fa4616;
+  color: #01142f;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.project-stage-media:hover .project-stage-open,
+.project-stage-media:focus-visible .project-stage-open {
+  opacity: 1;
+  transform: none;
+}
+
+.project-stage-copy {
+  padding-top: 22px;
+}
+
+.project-step {
+  height: 48px;
+  padding-inline: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.project-step:hover {
+  border-color: #ffffff;
+}
+
+.project-rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-inline: 20px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.project-rail-card {
+  flex: 0 0 min(86vw, 420px);
+  scroll-snap-align: start;
+}
+
+.project-filter-bar {
+  position: sticky;
+  top: 72px;
+  z-index: 20;
+  border-block: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(1, 40, 95, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.project-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+}
+
+@media (min-width: 768px) {
+  .project-filters {
+    flex-wrap: wrap;
+    overflow: visible;
+    mask-image: none;
+  }
+}
+
+.project-list-start {
+  scroll-margin-top: 140px;
+}
+
+@media (min-width: 768px) {
+  .project-list-start {
+    scroll-margin-top: 188px;
+  }
+}
+
+.project-filter {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.project-filter span {
+  color: #c5d5e6;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.project-filter.is-active {
+  border-color: #fa4616;
+  background: #fa4616;
+  color: #01142f;
+}
+
+.project-filter.is-active span {
+  color: #01142f;
+}
+
+.project-dossier {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  scroll-margin-top: 140px;
+}
+
+@media (min-width: 768px) {
+  .project-dossier {
+    scroll-margin-top: 188px;
+  }
+}
+
+.project-dossier.is-target {
+  background: linear-gradient(90deg, rgba(250, 70, 22, 0.08), transparent 42%);
+  box-shadow: inset 3px 0 0 #fa4616;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-line > span,
   .mask-in,
@@ -270,6 +518,10 @@ html.motion-ready .reveal.is-visible {
   html.motion-ready .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+  .project-stage-media img,
+  .project-stage-open {
     transition: none;
   }
 }

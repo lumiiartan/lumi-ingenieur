@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { MotionRoot } from "@/components/motion-root";
@@ -16,6 +16,10 @@ const display = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
   variable: "--font-display",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#01285f",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -39,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="de" className={`${manrope.variable} ${display.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <a href="#inhalt" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-[#080b10] focus:px-3 focus:py-2">
+        <a href="#inhalt" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-[#01285f] focus:px-3 focus:py-2">
           Zum Inhalt
         </a>
         <MotionRoot>

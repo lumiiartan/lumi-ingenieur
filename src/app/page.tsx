@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
+import { ProjectShowcase } from "@/components/project-showcase";
 import { Reveal } from "@/components/reveal";
 import { ServiceStage } from "@/components/service-stage";
 import { TerrainCanvas } from "@/components/terrain-canvas";
-import { asset } from "@/lib/asset";
-import { projects } from "@/lib/projects";
 import { reviews } from "@/lib/reviews";
 import { services } from "@/lib/services";
+import { asset } from "@/lib/asset";
 import { site } from "@/lib/site";
 
 const strengths = [
@@ -31,12 +31,12 @@ export default function HomePage() {
           className="hero-photo object-cover object-[70%_center]"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-[#080b10]/48" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080b10] via-[#080b10]/70 to-[#080b10]/20" />
+        <div className="absolute inset-0 bg-[#01285f]/48" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#01285f] via-[#01285f]/70 to-[#01285f]/20" />
         <TerrainCanvas />
         <div className="frame relative flex min-h-screen flex-col justify-end pb-14 pt-32">
           <p className="kicker text-slate">Ingenieur- und Vermessungsbüro · Langen</p>
-          <h1 className="display mt-6 max-w-5xl text-[clamp(52px,11vw,132px)] text-[#f4f0e6]">
+          <h1 className="display mt-6 max-w-5xl text-[clamp(52px,11vw,132px)] text-[#ffffff]">
             <span className="hero-line"><span>Auf den Punkt</span></span>
             <span className="hero-line"><span>genau.</span></span>
           </h1>
@@ -73,35 +73,14 @@ export default function HomePage() {
             <p className="mt-6 max-w-2xl text-[18px] leading-7">
               Ingenieur- und Vermessungsbüro LUMI sitzt in Langen und arbeitet für private Bauherren, Architekturbüros, Bauunternehmen und Kommunen. {site.owner} ist Inhaber und staatlich anerkannter Ingenieur.
             </p>
-            <Link href="/ueber-uns" className="mt-6 inline-block text-deep underline-offset-4 hover:underline">
+            <Link href="/ueber-uns" className="mt-6 inline-block text-deep underline underline-offset-4">
               Über das Büro
             </Link>
           </Reveal>
         </div>
       </section>
 
-      <section className="py-24">
-        <div className="frame flex items-end justify-between gap-4">
-          <div>
-            <p className="kicker text-signal">Projekte</p>
-            <h2 className="display mt-3 text-[42px] md:text-[68px]">Ausgeführte Aufträge</h2>
-          </div>
-          <Link href="/projekte" className="text-[15px] underline-offset-4 hover:underline">Alle Projekte</Link>
-        </div>
-        <ul className="frame mt-12 grid gap-8 md:grid-cols-2">
-          {projects.slice(0, 4).map((project) => (
-            <li key={project.slug}>
-              <Link href={`/projekte#${project.slug}`} className="group block">
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image src={asset(project.image)} alt={project.title} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" sizes="(min-width: 768px) 50vw, 100vw" />
-                </div>
-                <p className="mt-4 text-[13px] tracking-[0.12em] text-slate">{project.category} · {project.place}</p>
-                <h3 className="mt-1 text-[26px]">{project.title}</h3>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ProjectShowcase />
 
       <section className="border-t border-white/10 py-24">
         <div className="frame">

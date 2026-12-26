@@ -34,10 +34,10 @@ export default function AboutPage() {
                 {site.owner} ist Inhaber des Büros und {site.titleDetail}. Er arbeitet seit über 10 Jahren als Vermessungsingenieur und Projektleiter.
               </p>
               <ul className="mt-8 space-y-3 text-[17px]">
-                <li className="border-t border-[#080b10]/15 pt-3">Staatlich anerkannter Ingenieur nach dem Hessischen Ingenieurgesetz</li>
-                <li className="border-t border-[#080b10]/15 pt-3">Über 10 Jahre Berufserfahrung</li>
-                <li className="border-t border-[#080b10]/15 pt-3">Ingenieurvermessung im Hoch- und Tiefbau</li>
-                <li className="border-t border-[#080b10]/15 pt-3">Tätig von Langen aus in Hessen und im Umkreis von Frankfurt</li>
+                <li className="border-t border-[#01285f]/15 pt-3">Staatlich anerkannter Ingenieur nach dem Hessischen Ingenieurgesetz</li>
+                <li className="border-t border-[#01285f]/15 pt-3">Über 10 Jahre Berufserfahrung</li>
+                <li className="border-t border-[#01285f]/15 pt-3">Ingenieurvermessung im Hoch- und Tiefbau</li>
+                <li className="border-t border-[#01285f]/15 pt-3">Tätig von Langen aus in Hessen und im Umkreis von Frankfurt</li>
               </ul>
             </div>
           </section>
