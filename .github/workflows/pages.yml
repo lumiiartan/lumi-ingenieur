@@ -33,6 +33,13 @@ jobs:
           sed -i 's/import { site } from "@\/lib\/site";/import { site } from "@\/lib\/site";\n\nexport const dynamic = "force-static";/' src/app/sitemap.ts src/app/robots.ts
           npm run build
           touch out/.nojekyll
+      - name: Build new version next to it
+        working-directory: new-version
+        env:
+          NEXT_PUBLIC_BASE_PATH: "/lumi-ingenieur/new-version"
+        run: |
+          npx next build
+          cp -R out ../out/new-version
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

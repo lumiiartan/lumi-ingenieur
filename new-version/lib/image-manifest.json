@@ -1,0 +1,70 @@
+{
+  "widths": [
+    480,
+    800,
+    1200,
+    1600
+  ],
+  "images": {
+    "p1": {
+      "width": 900,
+      "height": 1200
+    },
+    "p2": {
+      "width": 1600,
+      "height": 1200
+    },
+    "p3": {
+      "width": 1600,
+      "height": 1200
+    },
+    "p4": {
+      "width": 1600,
+      "height": 1067
+    },
+    "p5": {
+      "width": 1600,
+      "height": 995
+    },
+    "p6": {
+      "width": 1600,
+      "height": 1067
+    },
+    "p7": {
+      "width": 1600,
+      "height": 1067
+    },
+    "p8": {
+      "width": 1600,
+      "height": 1200
+    },
+    "aerial": {
+      "width": 900,
+      "height": 1200
+    },
+    "hochbau": {
+      "width": 684,
+      "height": 1200
+    },
+    "scan": {
+      "width": 1600,
+      "height": 1200
+    },
+    "bestand": {
+      "width": 1600,
+      "height": 900
+    },
+    "terrain-navy": {
+      "width": 1920,
+      "height": 1080
+    },
+    "terrain-white": {
+      "width": 1700,
+      "height": 1275
+    },
+    "terrain-top": {
+      "width": 1360,
+      "height": 1360
+    }
+  }
+}

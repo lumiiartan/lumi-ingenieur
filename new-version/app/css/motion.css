@@ -1,0 +1,412 @@
+/* Motion. Everything here is progressive: without JavaScript or with reduced motion, content is simply there. */
+
+/* ---------- Intro: the symbol assembles, then the page is uncovered. First visit per session only. ---------- */
+
+.intro-screen {
+  display: none;
+}
+
+html.intro .intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 28px;
+  background: var(--blue);
+  color: var(--sky);
+  pointer-events: none;
+  animation: intro-uncover 900ms var(--ease-io) 1150ms forwards;
+}
+
+.intro-symbol {
+  width: 88px;
+  height: 88px;
+  overflow: visible;
+}
+
+.intro-symbol path {
+  transform-box: view-box;
+  transform-origin: 145px 145px;
+  opacity: 0;
+  animation: intro-ring 800ms var(--ease) forwards;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+.intro-symbol .intro-quadrant {
+  transform-origin: 159px 131px;
+  animation: intro-quadrant 700ms var(--ease) 420ms forwards;
+}
+
+.intro-coords {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  animation: intro-fade 600ms ease 520ms forwards;
+}
+
+@keyframes intro-ring {
+  from {
+    opacity: 0;
+    transform: rotate(-70deg) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-quadrant {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-uncover {
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* ---------- Hero entrance ---------- */
+
+:root {
+  --hero-delay: 80ms;
+}
+
+html.intro {
+  --hero-delay: 1350ms;
+}
+
+html.js .hero-title .line > span {
+  transform: translateY(105%);
+  animation: rise 1100ms var(--ease) forwards;
+  animation-delay: calc(var(--hero-delay) + var(--d, 0ms));
+}
+
+html.js .hero-title .line:nth-child(2) > span {
+  --d: 90ms;
+}
+
+html.js .hero-title .line:nth-child(3) > span {
+  --d: 180ms;
+}
+
+html.js .hero-point {
+  transform: translateY(-1.4em);
+  opacity: 0;
+  animation: point-set 900ms cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
+  animation-delay: calc(var(--hero-delay) + 760ms);
+}
+
+html.js .hero-point::after {
+  animation: point-ping 1600ms var(--ease) forwards;
+  animation-delay: calc(var(--hero-delay) + 1380ms);
+}
+
+html.js .hero-kicker,
+html.js .hero-aside {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fade-up 1000ms var(--ease) forwards;
+  animation-delay: calc(var(--hero-delay) + 380ms);
+}
+
+html.js .hero-kicker {
+  animation-delay: var(--hero-delay);
+}
+
+html.js .hero-axis-line {
+  transform: scaleX(0);
+  animation: draw-x 1400ms var(--ease-io) forwards;
+  animation-delay: calc(var(--hero-delay) + 300ms);
+}
+
+html.js .hero-axis-cross,
+html.js .hero-axis-label {
+  opacity: 0;
+  animation: intro-fade 700ms ease forwards;
+  animation-delay: calc(var(--hero-delay) + 1100ms);
+}
+
+html.js .hero-plate {
+  clip-path: inset(100% 0 0 0);
+  animation: plate-in 1400ms var(--ease-io) forwards;
+  animation-delay: calc(var(--hero-delay) + 200ms);
+}
+
+html.js .hero-plate .photo {
+  transform: scale(1.12);
+  animation: settle 2200ms var(--ease) forwards;
+  animation-delay: calc(var(--hero-delay) + 200ms);
+}
+
+html.js .hud {
+  opacity: 0;
+  animation: intro-fade 800ms ease forwards;
+  animation-delay: calc(var(--hero-delay) + 1300ms);
+}
+
+@keyframes rise {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes point-set {
+  0% {
+    opacity: 0;
+    transform: translateY(-1.4em);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes point-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes draw-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes plate-in {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes settle {
+  to {
+    transform: scale(1);
+  }
+}
+
+/* The hero photograph drifts slower than the page (scroll-driven, where supported). */
+@supports (animation-timeline: view()) {
+  .hero-plate-media {
+    animation: plate-parallax linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+
+  @keyframes plate-parallax {
+    from {
+      transform: translateY(-6%);
+    }
+    to {
+      transform: translateY(6%);
+    }
+  }
+}
+
+/* ---------- Reveals ---------- */
+
+html.motion [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+html.motion [data-reveal] {
+  transition:
+    opacity 900ms var(--ease) calc(var(--i, 0) * 80ms),
+    transform 1100ms var(--ease) calc(var(--i, 0) * 80ms);
+}
+
+/* Images open like a shutter. The clip sits on the child: an element clipped to nothing never intersects. */
+html.motion [data-reveal="image"]:not(.is-in) {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion [data-reveal="image"] > :not(.project-card-cursor) {
+  transition:
+    clip-path 1300ms var(--ease-io),
+    transform 1800ms var(--ease);
+}
+
+html.motion [data-reveal="image"]:not(.is-in) > :not(.project-card-cursor) {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.14);
+}
+
+html.motion .process-steps:not(.is-in) .process-ruler span {
+  transform: scaleX(0);
+}
+
+.process-ruler span {
+  transition: transform 1600ms var(--ease-io);
+}
+
+html.motion .process-steps .process-step {
+  transition: opacity 800ms var(--ease) calc(300ms + var(--i) * 140ms), transform 1000ms var(--ease) calc(300ms + var(--i) * 140ms);
+}
+
+html.motion .process-steps:not(.is-in) .process-step {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+html.motion .area-figure:not(.is-in) .area-rings circle {
+  stroke-dashoffset: 1;
+}
+
+.area-rings circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1800ms var(--ease-io) calc(var(--i) * 200ms);
+}
+
+.area-figure.is-in .area-office-pulse {
+  animation: office-pulse 2600ms var(--ease) 600ms infinite;
+}
+
+@keyframes office-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.contour-field {
+  opacity: 0;
+  transition: opacity 1600ms ease 200ms;
+}
+
+.contour-field.is-drawn {
+  opacity: 1;
+}
+
+/* ---------- Page transitions (View Transitions API, where supported) ---------- */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.page-exit) {
+  animation: page-out 260ms var(--ease-io) both;
+}
+
+::view-transition-new(.page-enter) {
+  animation: page-in 640ms var(--ease) 120ms both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 640ms;
+  animation-timing-function: var(--ease);
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html.js .hero-title .line > span,
+  html.js .hero-point,
+  html.js .hero-kicker,
+  html.js .hero-aside,
+  html.js .hero-plate,
+  html.js .hero-plate .photo,
+  .hero-plate-media {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+
+  html.js .hero-axis-line {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  html.js .hero-axis-cross,
+  html.js .hero-axis-label,
+  html.js .hud {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .area-office-pulse {
+    display: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

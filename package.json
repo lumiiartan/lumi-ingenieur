@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "dev:new": "next dev new-version -H 127.0.0.1 -p 43149",
+    "build:new": "next build new-version"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

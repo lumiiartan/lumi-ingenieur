@@ -35,3 +35,7 @@ Die Oberfläche steht auf dem Markenblau `#01285f` mit weißer Schrift. Signalor
 ## Marke
 
 Farben und Logodateien folgen den Markenrichtlinien. Die Originaldateien aus dem Markenpaket sollten die aus dem PDF übernommenen Logos vor dem Livegang ersetzen.
+
+## Neue Version
+
+Eine vollständig neu gestaltete Fassung liegt unabhängig in `new-version/` (eigene Seiten, Komponenten und Bilder). Lokal startet sie mit `npm run dev:new` unter `http://127.0.0.1:43149`, auf GitHub Pages erscheint sie unter `/lumi-ingenieur/new-version/`. Die bestehende Seite bleibt unverändert. Details stehen in `new-version/README.md`.
