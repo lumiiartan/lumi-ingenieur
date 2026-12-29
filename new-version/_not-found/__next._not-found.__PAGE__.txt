@@ -1,0 +1,26 @@
+2:"$Sreact.fragment"
+3:"/lumi-ingenieur/new-version/_next/static/chunks/0ydztj2dne-sy.js"
+4:"/lumi-ingenieur/new-version/_next/static/chunks/0ky5waltvr7l0.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:I[22016,["$3","$4"],""]
+c:I[97367,["$3","$4"],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$3","$4"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$3","$4"],"$12"]
+14:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"page-hero","style":{"minHeight":"70vh"},"children":["$","div",null,{"className":"wrap","children":[["$","p",null,{"className":"kicker ","children":[["$","svg",null,{"viewBox":"0 0 12 12","aria-hidden":"true","children":["$","path",null,{"d":"M0 6h12M6 0v12","stroke":"currentColor","strokeWidth":"1.2"}]}],"404"]}],["$","h1",null,{"children":"Dieser Punkt liegt außerhalb des Plans."}],["$","p",null,{"className":"lead","style":{"marginTop":24,"maxWidth":"44ch"},"children":"Die Adresse gibt es nicht. Die Leistungen und der Kontakt sind über die Startseite erreichbar."}],["$","div",null,{"className":"page-hero-actions","children":[["$","$Lb",null,{"href":"/","className":"btn btn-solid ","children":[["$","span",null,{"className":"btn-label","children":"Zur Startseite"}],["$","svg",null,{"viewBox":"0 0 24 24","className":"arrow ","aria-hidden":"true","children":["$","path",null,{"d":"M4 12h15M13 6l6 6-6 6","fill":"none","stroke":"currentColor","strokeWidth":"1.5","strokeLinecap":"square"}]}]]}],["$","$Lb",null,{"href":"/kontakt/","className":"btn btn-line ","children":[["$","span",null,{"className":"btn-label","children":"Kontakt"}],["$","svg",null,{"viewBox":"0 0 24 24","className":"arrow ","aria-hidden":"true","children":["$","path",null,{"d":"M4 12h15M13 6l6 6-6 6","fill":"none","stroke":"currentColor","strokeWidth":"1.5","strokeLinecap":"square"}]}]]}]]}]]}]}],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$9"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}],["$","meta","3",{"name":"color-scheme","content":"light"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Vermessungsbüro Langen | Ingenieurvermessung Frankfurt und Rhein-Main"}],["$","meta","1",{"name":"description","content":"Ingenieur- und Vermessungsbüro LUMI in Langen. Absteckung, Bestandsvermessung, Lageplan, Laserscanning und Wohnflächenberechnung in Frankfurt, Hessen und im Umkreis von 200 km."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"canonical","href":"https://lumi-ingenieur.de/"}],["$","meta","4",{"property":"og:title","content":"Vermessungsbüro Langen | lumi"}],["$","meta","5",{"property":"og:description","content":"Vermessung für Bau und Planung. Büro in Langen, Einsätze in Frankfurt und im Rhein-Main-Gebiet."}],["$","meta","6",{"property":"og:site_name","content":"Ingenieur- und Vermessungsbüro LUMI"}],["$","meta","7",{"property":"og:locale","content":"de_DE"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary"}],["$","meta","10",{"name":"twitter:title","content":"Vermessungsbüro Langen | lumi"}],["$","meta","11",{"name":"twitter:description","content":"Vermessung für Bau und Planung. Büro in Langen, Einsätze in Frankfurt und im Rhein-Main-Gebiet."}],["$","link","12",{"rel":"icon","href":"/lumi-ingenieur/new-version/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","13",{"rel":"icon","href":"/lumi-ingenieur/new-version/icon.svg?icon.3o3u4gylm827o.svg","sizes":"any","type":"image/svg+xml"}],["$","link","14",{"rel":"apple-touch-icon","href":"/lumi-ingenieur/new-version/apple-icon.png?apple-icon.18qgprevu2fnv.png","sizes":"180x180","type":"image/png"}],["$","$L14","15",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":null,"s":"$9"}},"u":"$@16","b":"fikevLCvcuzhs-paaLIAy"}
+e:null
+16:true
+9:300
+9:C
+7:"$undefined"
+15:"$undefined"
+f:"$undefined"

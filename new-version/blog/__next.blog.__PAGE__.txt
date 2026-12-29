@@ -1,0 +1,27 @@
+2:"$Sreact.fragment"
+3:"/lumi-ingenieur/new-version/_next/static/chunks/0ydztj2dne-sy.js"
+4:"/lumi-ingenieur/new-version/_next/static/chunks/0ky5waltvr7l0.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:"$Sreact.view_transition"
+c:I[22016,["$3","$4"],""]
+d:I[97367,["$3","$4"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$3","$4"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$3","$4"],"$13"]
+15:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$b",null,{"enter":"page-enter","exit":"page-exit","default":"none","children":["$","div",null,{"className":"page","children":[["$","meta",null,{"httpEquiv":"refresh","content":"0; url=/lumi-ingenieur/new-version/leistungen/"}],["$","section",null,{"className":"page-hero","children":["$","div",null,{"className":"wrap","children":["$","p",null,{"className":"lead","children":["Diese Seite ist umgezogen. ",["$","$Lc",null,{"href":"/leistungen/","children":"Zu den Leistungen"}]]}]}]}]]}]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$9"}}]]
+1:[["children",{"s":"blog","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}],["$","meta","3",{"name":"color-scheme","content":"light"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Leistungen | lumi"}],["$","meta","1",{"name":"description","content":"Ingenieur- und Vermessungsbüro LUMI in Langen. Absteckung, Bestandsvermessung, Lageplan, Laserscanning und Wohnflächenberechnung in Frankfurt, Hessen und im Umkreis von 200 km."}],["$","meta","2",{"name":"robots","content":"noindex, follow"}],["$","link","3",{"rel":"canonical","href":"https://lumi-ingenieur.de/leistungen/"}],["$","meta","4",{"property":"og:title","content":"Vermessungsbüro Langen | lumi"}],["$","meta","5",{"property":"og:description","content":"Vermessung für Bau und Planung. Büro in Langen, Einsätze in Frankfurt und im Rhein-Main-Gebiet."}],["$","meta","6",{"property":"og:site_name","content":"Ingenieur- und Vermessungsbüro LUMI"}],["$","meta","7",{"property":"og:locale","content":"de_DE"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary"}],["$","meta","10",{"name":"twitter:title","content":"Vermessungsbüro Langen | lumi"}],["$","meta","11",{"name":"twitter:description","content":"Vermessung für Bau und Planung. Büro in Langen, Einsätze in Frankfurt und im Rhein-Main-Gebiet."}],["$","link","12",{"rel":"icon","href":"/lumi-ingenieur/new-version/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","13",{"rel":"icon","href":"/lumi-ingenieur/new-version/icon.svg?icon.3o3u4gylm827o.svg","sizes":"any","type":"image/svg+xml"}],["$","link","14",{"rel":"apple-touch-icon","href":"/lumi-ingenieur/new-version/apple-icon.png?apple-icon.18qgprevu2fnv.png","sizes":"180x180","type":"image/png"}],["$","$L15","15",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$9"}},"u":"$@17","b":"fikevLCvcuzhs-paaLIAy"}
+f:null
+17:true
+9:300
+9:C
+7:"$undefined"
+16:"$undefined"
+10:"$undefined"
